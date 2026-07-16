@@ -1,0 +1,63 @@
+// 1. Tab切换逻辑
+const tabBtns = document.querySelectorAll('.tab-btn');
+const tabPanels = document.querySelectorAll('.tab-panel');
+
+tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const targetTab = btn.dataset.tab;
+        
+        // 重置按钮样式和状态
+        tabBtns.forEach(b => {
+            b.classList.remove('tab-active');
+            b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('tab-active');
+        btn.setAttribute('aria-selected', 'true');
+
+        // 隐藏所有面板
+        tabPanels.forEach(panel => {
+            panel.classList.add('hidden');
+            panel.setAttribute('aria-hidden', 'true');
+        });
+        
+        // 显示目标面板
+        const targetPanel = document.getElementById(targetTab);
+        targetPanel.classList.remove('hidden');
+        targetPanel.setAttribute('aria-hidden', 'false');
+    });
+});
+
+// 2. 折叠面板展开收起
+const foldHeaders = document.querySelectorAll('.fold-header');
+foldHeaders.forEach(header => {
+    header.addEventListener('click', () => {
+        const content = header.nextElementSibling;
+        const icon = header.querySelector('.fold-icon');
+        const isExpanded = header.getAttribute('aria-expanded') === 'true';
+        
+        content.classList.toggle('fold-open');
+        icon.classList.toggle('fa-chevron-up');
+        icon.classList.toggle('fa-chevron-down');
+        
+        // 更新 aria-expanded 状态
+        header.setAttribute('aria-expanded', !isExpanded);
+    });
+});
+
+// 3. 全局搜索过滤
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', function(){
+    const keyword = this.value.trim().toLowerCase();
+    
+    // 结局表格过滤
+    document.querySelectorAll('.ending-list tr').forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(keyword) ? '' : 'none';
+    });
+    
+    // 打工课程表格过滤
+    document.querySelectorAll('.stat-list tr').forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(keyword) ? '' : 'none';
+    });
+});

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>火山的女儿 - 极简攻略站 MVP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        volcano: '#e65c3c',
+                        volcanoDark: '#992e1a',
+                        volcanoLight: '#ffd4c6',
+                        paper: '#fff8f2',
+                    },
+                    fontFamily: {
+                        game: ["Microsoft YaHei", "sans-serif"],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .tab-active { @apply bg-volcano text-white; }
+            .card-shadow { box-shadow: 0 2px 12px rgba(230, 92, 60, 0.15); }
+            .fold-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+            .fold-open { max-height: 2000px; }
+        }
+    </style>
+</head>
+<body class="bg-paper font-game text-gray-800">
+    <!-- 顶部导航栏 -->
+    <header class="bg-gradient-to-r from-volcanoDark to-volcano py-4 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <h1 class="text-[clamp(1.5rem,4vw,2.2rem)] font-bold text-white flex items-center gap-2">
+                <i class="fa fa-fire"></i> 火山的女儿 | 养成攻略站
+            </h1>
+            <p class="text-volcanoLight text-sm mt-1">MVP极简版 · 结局/属性/打工/NPC速查</p>
+            <!-- 搜索框 -->
+            <div class="mt-3 relative max-w-xl">
+                <input id="searchInput" type="text" placeholder="搜索结局、课程、NPC、打工..." class="w-full py-2 px-4 rounded-lg outline-none pl-9" aria-label="站内搜索">
+                <i class="fa fa-search absolute left-3 top-3 text-gray-400"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-6">
+        <!-- 分类标签切换 -->
+        <div class="flex flex-wrap gap-2 mb-6" id="tabBox" role="tablist">
+            <button data-tab="tab-home" class="tab-btn tab-active px-4 py-2 rounded-lg border border-volcano transition-all" role="tab" aria-selected="true">首页总览</button>
+            <button data-tab="tab-ending" class="tab-btn px-4 py-2 rounded-lg border border-volcano hover:bg-volcanoLight transition-all" role="tab" aria-selected="false">结局大全</button>
+            <button data-tab="tab-stat" class="tab-btn px-4 py-2 rounded-lg border border-volcano hover:bg-volcanoLight transition-all" role="tab" aria-selected="false">属性/打工/课程</button>
+            <button data-tab="tab-npc" class="tab-btn px-4 py-2 rounded-lg border border-volcano hover:bg-volcanoLight transition-all" role="tab" aria-selected="false">NPC好感送礼</button>
+        </div>
+
+        <!-- 1. 首页面板 -->
+        <section id="tab-home" class="tab-panel" role="tabpanel">
+            <!-- ... 内容保持不变 ... -->
+        </section>
+
+        <!-- 2. 结局大全面板 -->
+        <section id="tab-ending" class="tab-panel hidden" role="tabpanel" aria-hidden="true">
+             <!-- 在 fold-header 上增加 role 和 aria-expanded -->
+            <div class="bg-white rounded-lg card-shadow mb-4">
+                <div class="fold-header p-3 cursor-pointer flex justify-between items-center font-bold bg-volcanoLight/30 rounded-t-lg" role="button" aria-expanded="false">
+                    <span>王室/贵族结局</span>
+                    <i class="fa fa-chevron-down fold-icon transition-all"></i>
+                </div>
+                <div class="fold-content p-4 border-t">
+                    <!-- 为表格增加 responsive 类 -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm whitespace-nowrap">
+                            <!-- ... 表格内容保持不变 ... -->
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- ... 其他结局板块 ... -->
+        </section>
+
+        <!-- 3. 属性打工课程面板 -->
+        <section id="tab-stat" class="tab-panel hidden" role="tabpanel" aria-hidden="true">
+            <!-- ... 内容保持不变，同样为表格增加 overflow-x-auto 和 whitespace-nowrap ... -->
+        </section>
+
+        <!-- 4. NPC送礼面板 -->
+        <section id="tab-npc" class="tab-panel hidden" role="tabpanel" aria-hidden="true">
+            <!-- ... 内容保持不变 ... -->
+        </section>
+    </main>
+
+    <footer class="mt-10 py-4 bg-volcanoDark text-white text-center text-sm">
+        <!-- ... 页脚内容保持不变 ... -->
+    </footer>
+
+    <!-- 引入外部JS文件 -->
+    <script src="main.js"></script>
+</body>
+</html>
